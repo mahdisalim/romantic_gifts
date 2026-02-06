@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}{% trans "About Us" %} - Romantic Gifts{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="text-center mb-5">
+                    <h1 class="display-4 fw-bold">{% trans "About Romantic Gifts" %}</h1>
+                    <p class="lead text-muted">{% trans "Creating perfect moments for your loved ones" %}</p>
+                </div>
+                
+                <div class="content-section">
+                    <h2 class="h3 mb-4">{% trans "Our Story" %}</h2>
+                    <p class="mb-4">
+                        {% trans "Romantic Gifts was born from a simple belief: every special moment deserves to be celebrated with love and thoughtfulness. We understand that finding the perfect gift for your loved one can be challenging, especially when you want to express your deepest emotions." %}
+                    </p>
+                    <p class="mb-4">
+                        {% trans "Our platform combines psychology-driven design with smart technology to help you discover gifts that truly speak from the heart. Whether you're celebrating an anniversary, birthday, or just want to show your love, we're here to make every moment special." %}
+                    </p>
+                </div>
+                
+                <div class="content-section mt-5">
+                    <h2 class="h3 mb-4">{% trans "Our Mission" %}</h2>
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <div class="text-center">
+                                <i class="bi bi-heart-fill text-danger fs-1 mb-3"></i>
+                                <h4>{% trans "Emotional Connection" %}</h4>
+                                <p>{% trans "We help you create meaningful connections through thoughtful gift selection." %}</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="text-center">
+                                <i class="bi bi-magic text-primary fs-1 mb-3"></i>
+                                <h4>{% trans "Smart Recommendations" %}</h4>
+                                <p>{% trans "Our AI-powered system suggests gifts based on personality and occasion." %}</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="text-center">
+                                <i class="bi bi-shield-check text-success fs-1 mb-3"></i>
+                                <h4>{% trans "Quality Assurance" %}</h4>
+                                <p>{% trans "Every gift in our collection is carefully curated for quality and meaning." %}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-section mt-5">
+                    <h2 class="h3 mb-4">{% trans "Why Choose Us" %}</h2>
+                    <ul class="list-unstyled">
+                        <li class="mb-3">
+                            <i class="bi bi-check-circle text-success me-2"></i>
+                            <strong>{% trans "Psychology-Driven Design:" %}</strong> {% trans "Our platform is built on understanding romantic psychology and emotional needs." %}
+                        </li>
+                        <li class="mb-3">
+                            <i class="bi bi-check-circle text-success me-2"></i>
+                            <strong>{% trans "Personalized Experience:" %}</strong> {% trans "Tailored recommendations based on your relationship and preferences." %}
+                        </li>
+                        <li class="mb-3">
+                            <i class="bi bi-check-circle text-success me-2"></i>
+                            <strong>{% trans "Iranian Market Focus:" %}</strong> {% trans "Designed specifically for the Iranian culture and celebrations." %}
+                        </li>
+                        <li class="mb-3">
+                            <i class="bi bi-check-circle text-success me-2"></i>
+                            <strong>{% trans "Secure Shopping:" %}</strong> {% trans "Safe payment processing and data protection." %}
+                        </li>
+                        <li class="mb-3">
+                            <i class="bi bi-check-circle text-success me-2"></i>
+                            <strong>{% trans "24/7 Support:" %}</strong> {% trans "We're here to help you create perfect moments." %}
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="content-section mt-5">
+                    <h2 class="h3 mb-4">{% trans "Contact Us" %}</h2>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>{% trans "Get in Touch" %}</h5>
+                            <p>
+                                <i class="bi bi-envelope me-2"></i> support@romanticgifts.com<br>
+                                <i class="bi bi-phone me-2"></i> +98 21 1234 5678<br>
+                                <i class="bi bi-geo-alt me-2"></i> Tehran, Iran
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>{% trans "Follow Us" %}</h5>
+                            <div class="social-links">
+                                <a href="#" class="btn btn-outline-primary btn-sm me-2">
+                                    <i class="bi bi-instagram"></i> Instagram
+                                </a>
+                                <a href="#" class="btn btn-outline-primary btn-sm me-2">
+                                    <i class="bi bi-telegram"></i> Telegram
+                                </a>
+                                <a href="#" class="btn btn-outline-primary btn-sm">
+                                    <i class="bi bi-whatsapp"></i> WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

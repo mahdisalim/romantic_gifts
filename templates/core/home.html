@@ -1,0 +1,299 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{% trans "Create her perfect moment" %} - Romantic Gifts{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white;">
+    <div class="container">
+        <div class="row align-items-center min-vh-100">
+            <div class="col-lg-6">
+                <div class="hero-content">
+                    <h1 class="display-4 fw-bold mb-4">
+                        {% trans "Create her perfect moment" %}
+                    </h1>
+                    <p class="lead mb-4">
+                        {% trans "A gift she'll never forget. Surprise with meaning and make every occasion special." %}
+                    </p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="btn btn-light btn-lg">
+                            <i class="bi bi-magic"></i> {% trans "Find Perfect Gift" %}
+                        </a>
+                        <a href="#" class="btn btn-outline-light btn-lg">
+                            <i class="bi bi-shop"></i> {% trans "Browse Gifts" %}
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-image text-center">
+                    <img src="{% static 'images/hero-gift.jpg' %}" alt="Romantic Gifts" class="img-fluid rounded-3 shadow-lg">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Occasions -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold">{% trans "Shop by Occasion" %}</h2>
+            <p class="lead text-muted">{% trans "Find the perfect gift for every special moment" %}</p>
+        </div>
+        
+        <div class="row g-4">
+            <!-- Occasions section temporarily disabled -->
+            <div class="col-12 text-center">
+                <p class="text-muted">Occasion-based shopping coming soon!</p>
+            </div>
+        </div>
+        
+        <div class="text-center mt-4">
+            <a href="#" class="btn btn-outline-primary btn-lg">
+                {% trans "View All Occasions" %}
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold">{% trans "Featured Gifts" %}</h2>
+            <p class="lead text-muted">{% trans "Handpicked romantic gifts that speak from the heart" %}</p>
+        </div>
+        
+        <div class="row g-4">
+            {% for product in featured_products %}
+            <div class="col-md-3">
+                <div class="card product-card h-100 border-0 shadow-sm">
+                    <div class="product-img-container overflow-hidden">
+                        <img src="{% static 'images/product-placeholder.jpg' %}" class="card-img-top product-img" alt="Product">
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Sample Product</h5>
+                        <p class="card-text text-muted small">Beautiful romantic gift</p>
+                        <div class="product-price mb-3">
+                            <span class="fw-bold">Price: Contact</span>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <a href="#" class="btn btn-outline-primary btn-sm">
+                                {% trans "View Details" %}
+                            </a>
+                            <form action="#" method="post" class="d-inline">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-primary btn-sm w-100">
+                                    <i class="bi bi-cart-plus"></i> {% trans "Add to Cart" %}
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="text-center py-5">
+                    <p class="text-muted">No featured products available yet.</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-4">
+            <a href="#" class="btn btn-outline-primary btn-lg">
+                {% trans "View All Products" %}
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Emotional Copy Section -->
+{% for copy in emotional_copies %}
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h2 class="display-5 fw-bold mb-4">{{ copy.headline }}</h2>
+                <p class="lead mb-4">{{ copy.subheadline }}</p>
+                <p>{{ copy.body }}</p>
+                {% if copy.call_to_action %}
+                <a href="#" class="btn btn-primary btn-lg">{{ copy.call_to_action }}</a>
+                {% endif %}
+            </div>
+            <div class="col-lg-6">
+                <img src="{% static 'images/emotional-section.jpg' %}" alt="{{ copy.headline }}" class="img-fluid rounded-3 shadow">
+            </div>
+        </div>
+    </div>
+</section>
+{% endfor %}
+
+<!-- Testimonials -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold">{% trans "Love Stories" %}</h2>
+            <p class="lead text-muted">{% trans "Real moments, real emotions, real love" %}</p>
+        </div>
+        
+        <div class="row g-4">
+            {% for testimonial in testimonials %}
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            {% for i in testimonial.rating|default:5|range:5 %}
+                                <i class="bi bi-star-fill text-warning"></i>
+                            {% endfor %}
+                        </div>
+                        <p class="card-text">{{ testimonial.content|default:"Amazing service! My wife loved the gift I got for our anniversary." }}</p>
+                        <div class="d-flex align-items-center">
+                            {% if testimonial.author_image %}
+                                <img src="{{ testimonial.author_image.url }}" class="rounded-circle me-3" width="50" height="50" alt="{{ testimonial.author_name }}">
+                            {% endif %}
+                            <div>
+                                <h6 class="mb-0">{{ testimonial.author_name|default:"Happy Customer" }}</h6>
+                                <small class="text-muted">{{ testimonial.author_title|default:"Verified Buyer" }}</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <i class="bi bi-star-fill text-warning"></i>
+                        </div>
+                        <p class="card-text">"Amazing service! My wife loved the gift I got for our anniversary."</p>
+                        <div class="d-flex align-items-center">
+                            <div>
+                                <h6 class="mb-0">Happy Customer</h6>
+                                <small class="text-muted">Verified Buyer</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <i class="bi bi-star-fill text-warning"></i>
+                        </div>
+                        <p class="card-text">"The gift recommendations were perfect! Found exactly what I was looking for."</p>
+                        <div class="d-flex align-items-center">
+                            <div>
+                                <h6 class="mb-0">Satisfied Husband</h6>
+                                <small class="text-muted">Repeat Customer</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <i class="bi bi-star-fill text-warning"></i>
+                        </div>
+                        <p class="card-text">"Beautiful packaging and fast delivery. Made my girlfriend's birthday special!"</p>
+                        <div class="d-flex align-items-center">
+                            <div>
+                                <h6 class="mb-0">Loving Boyfriend</h6>
+                                <small class="text-muted">First Time Buyer</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.hero-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.occasion-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.occasion-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.occasion-img {
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.occasion-card:hover .occasion-img {
+    transform: scale(1.05);
+}
+
+.occasion-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.7));
+    display: flex;
+    align-items: flex-end;
+    padding: 1rem;
+}
+
+.product-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.product-img-container {
+    position: relative;
+}
+
+.product-img {
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-img {
+    transform: scale(1.05);
+}
+
+.product-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+</style>
+{% endblock %}
