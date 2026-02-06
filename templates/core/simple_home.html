@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Romantic Gifts - هدیه‌های عاشقانه{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-12 text-center">
+            <h1 class="display-4 text-primary mb-4">🌹 Romantic Gifts</h1>
+            <p class="lead mb-4">به دنیای هدیه‌های عاشقانه خوش آمدید</p>
+            
+            <div class="alert alert-success">
+                <h4>✅ پروژه با موفقیت روی Docker اجرا شد!</h4>
+                <p class="mb-0">
+                    <strong>URL اصلی:</strong> <code>http://localhost:8000</code><br>
+                    <strong>پنل ادمین:</strong> <code>http://localhost:8000/admin</code><br>
+                    <strong>نام کاربری:</strong> admin<br>
+                    <strong>رمز عبور:</strong> admin123
+                </p>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">🎁 محصولات</h5>
+                            <p class="card-text">بهترین هدیه‌ها برای عشق شما</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">🌹 مناسبت‌ها</h5>
+                            <p class="card-text">مناسبت‌های خاص شما را جشن می‌گیریم</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">💝 سفارشی‌سازی</h5>
+                            <p class="card-text">هدیه‌ای منحصر به فرد برای عشق شما</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-4">
+                <a href="/admin" class="btn btn-primary btn-lg">ورود به پنل ادمین</a>
+                <a href="/contact" class="btn btn-outline-primary btn-lg ms-2">تماس با ما</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

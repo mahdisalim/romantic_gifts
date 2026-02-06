@@ -1,48 +1,39 @@
 from django.contrib import admin
-from parler.admin import TranslatableAdmin
 from .models import Banner, EmotionalCopy, Testimonial, ContactMessage, NewsletterSubscription
 
 
 @admin.register(Banner)
-class BannerAdmin(TranslatableAdmin):
+class BannerAdmin(admin.ModelAdmin):
     list_display = ['title', 'is_active', 'order', 'created_at']
     list_filter = ['is_active', 'created_at']
-    search_fields = ['translations__title']
+    search_fields = ['title']
     ordering = ['order', '-created_at']
     
     fieldsets = (
         (None, {
-            'fields': ('image', 'mobile_image', 'link', 'is_active', 'order', 'start_date', 'end_date')
-        }),
-        ('SEO', {
-            'fields': ('meta_title', 'meta_description', 'meta_keywords'),
-            'classes': ('collapse',)
+            'fields': ('title', 'subtitle', 'description', 'call_to_action', 'image', 'mobile_image', 'link', 'is_active', 'order', 'start_date', 'end_date')
         }),
     )
 
 
 @admin.register(EmotionalCopy)
-class EmotionalCopyAdmin(TranslatableAdmin):
+class EmotionalCopyAdmin(admin.ModelAdmin):
     list_display = ['page', 'section', 'headline', 'is_active']
     list_filter = ['page', 'section', 'is_active']
-    search_fields = ['translations__headline', 'translations__subheadline']
+    search_fields = ['headline', 'subheadline']
     ordering = ['page', 'section']
 
 
 @admin.register(Testimonial)
-class TestimonialAdmin(TranslatableAdmin):
+class TestimonialAdmin(admin.ModelAdmin):
     list_display = ['author_name', 'rating', 'is_featured', 'is_active', 'created_at']
     list_filter = ['rating', 'is_featured', 'is_active', 'created_at']
-    search_fields = ['translations__author_name', 'translations__content']
+    search_fields = ['author_name', 'content']
     ordering = ['-is_featured', '-created_at']
     
     fieldsets = (
         (None, {
-            'fields': ('author_image', 'rating', 'is_featured', 'is_active')
-        }),
-        ('SEO', {
-            'fields': ('meta_title', 'meta_description', 'meta_keywords'),
-            'classes': ('collapse',)
+            'fields': ('content', 'author_name', 'author_title', 'author_image', 'rating', 'is_featured', 'is_active')
         }),
     )
 

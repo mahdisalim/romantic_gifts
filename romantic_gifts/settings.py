@@ -48,7 +48,6 @@ THIRD_PARTY_APPS = [
     'django_extensions',
     'widget_tweaks',
     'phonenumber_field',
-    'parler',
     'djmoney',
     'django_countries',
     'debug_toolbar',
@@ -75,6 +74,7 @@ MIDDLEWARE = [
     # 'debug_toolbar.middleware.DebugToolbarMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
+    # 'django.middleware.locale.LocaleMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
@@ -97,9 +97,6 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
-                # 'occasions.context_processors.occasion_context',
-                # 'themes.context_processors.theme_context',
-                # 'cart.context_processors.cart_context',
             ],
         },
     },
@@ -153,27 +150,18 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/4.2/topics/i18n/
 
-LANGUAGE_CODE = 'fa-ir'
+# Language settings (Persian only)
+LANGUAGE_CODE = 'fa'
 
 TIME_ZONE = 'Asia/Tehran'
 
-USE_I18N = True
-
+USE_I18N = False
+USE_L10N = False
 USE_TZ = True
 
-# Parler settings for multilingual support
-PARLER_LANGUAGES = {
-    None: (
-        {'code': 'fa', 'name': 'Persian'},
-        {'code': 'en', 'name': 'English'},
-    ),
-    'default': {
-        'fallback': 'fa',
-        'hide_untranslated': False,
-    }
-}
-
-PARLER_DEFAULT_LANGUAGE_CODE = 'fa'
+# Remove all Parler settings
+PARLER_LANGUAGES = None
+PARLER_DEFAULT_LANGUAGE_CODE = None
 
 # Money settings
 CURRENCY_CHOICES = [('IRR', 'Iranian Rial'), ('USD', 'US Dollar')]

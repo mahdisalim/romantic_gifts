@@ -18,16 +18,9 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
-from django.conf.urls.i18n import i18n_patterns
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('i18n/', include('django.conf.urls.i18n')),
-    path('__debug__/', include('debug_toolbar.urls')),
-]
-
-# Add i18n patterns for multilingual support
-urlpatterns += i18n_patterns(
     path('', include('core.urls')),
     # Temporarily disabled apps:
     # path('occasions/', include('occasions.urls')),
@@ -38,7 +31,7 @@ urlpatterns += i18n_patterns(
     # path('orders/', include('orders.urls')),
     # path('users/', include('users.urls')),
     # path('payments/', include('payments.urls')),
-)
+]
 
 # Serve media files in development
 if settings.DEBUG:

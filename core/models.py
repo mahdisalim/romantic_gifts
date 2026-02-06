@@ -1,6 +1,5 @@
 from django.db import models
 from django.utils.translation import gettext_lazy as _
-from parler.models import TranslatableModel, TranslatedFields
 from django.urls import reverse
 
 
@@ -21,13 +20,11 @@ class SEOModel(models.Model):
         abstract = True
 
 
-class Banner(TimeStampedModel, TranslatableModel):
-    translations = TranslatedFields(
-        title=models.CharField(max_length=200, verbose_name=_('Title')),
-        subtitle=models.CharField(max_length=300, blank=True, verbose_name=_('Subtitle')),
-        description=models.TextField(blank=True, verbose_name=_('Description')),
-        call_to_action=models.CharField(max_length=100, blank=True, verbose_name=_('Call to Action')),
-    )
+class Banner(TimeStampedModel):
+    title = models.CharField(max_length=200, verbose_name=_('Title'))
+    subtitle = models.CharField(max_length=300, blank=True, verbose_name=_('Subtitle'))
+    description = models.TextField(blank=True, verbose_name=_('Description'))
+    call_to_action = models.CharField(max_length=100, blank=True, verbose_name=_('Call to Action'))
     
     image = models.ImageField(upload_to='banners/', verbose_name=_('Image'))
     mobile_image = models.ImageField(upload_to='banners/mobile/', blank=True, verbose_name=_('Mobile Image'))
@@ -49,13 +46,11 @@ class Banner(TimeStampedModel, TranslatableModel):
         return self.link if self.link else '#'
 
 
-class EmotionalCopy(TimeStampedModel, TranslatableModel):
-    translations = TranslatedFields(
-        headline=models.CharField(max_length=200, verbose_name=_('Headline')),
-        subheadline=models.CharField(max_length=300, blank=True, verbose_name=_('Subheadline')),
-        body=models.TextField(verbose_name=_('Body')),
-        button_text=models.CharField(max_length=100, blank=True, verbose_name=_('Button Text')),
-    )
+class EmotionalCopy(TimeStampedModel):
+    headline = models.CharField(max_length=200, verbose_name=_('Headline'))
+    subheadline = models.CharField(max_length=300, blank=True, verbose_name=_('Subheadline'))
+    body = models.TextField(verbose_name=_('Body'))
+    button_text = models.CharField(max_length=100, blank=True, verbose_name=_('Button Text'))
     
     section = models.CharField(max_length=100, verbose_name=_('Section'))
     page = models.CharField(max_length=100, verbose_name=_('Page'))
@@ -70,12 +65,10 @@ class EmotionalCopy(TimeStampedModel, TranslatableModel):
         return f"{self.page} - {self.section}: {self.headline}"
 
 
-class Testimonial(TimeStampedModel, TranslatableModel):
-    translations = TranslatedFields(
-        content=models.TextField(verbose_name=_('Content')),
-        author_name=models.CharField(max_length=100, verbose_name=_('Author Name')),
-        author_title=models.CharField(max_length=100, blank=True, verbose_name=_('Author Title')),
-    )
+class Testimonial(TimeStampedModel):
+    content = models.TextField(verbose_name=_('Content'))
+    author_name = models.CharField(max_length=100, verbose_name=_('Author Name'))
+    author_title = models.CharField(max_length=100, blank=True, verbose_name=_('Author Title'))
     
     author_image = models.ImageField(upload_to='testimonials/', blank=True, verbose_name=_('Author Image'))
     rating = models.PositiveIntegerField(default=5, verbose_name=_('Rating'))

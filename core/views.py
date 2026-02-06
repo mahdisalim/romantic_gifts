@@ -5,18 +5,16 @@ from .models import Banner, EmotionalCopy, ContactMessage, NewsletterSubscriptio
 # from products.models import Product  # Temporarily commented out
 
 
+def simple_home(request):
+    """Simple home page without trans tags"""
+    return render(request, 'core/simple_home.html')
+
+
 class HomeView(TemplateView):
-    template_name = 'core/home.html'
+    template_name = 'core/simple_home.html'
     
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['banners'] = Banner.objects.filter(is_active=True).order_by('order')
-        context['emotional_copies'] = EmotionalCopy.objects.filter(
-            page='home', 
-            is_active=True
-        )
-        context['featured_products'] = []  # Temporarily empty until products app is enabled
-        context['testimonials'] = []  # Will be populated with demo data
         return context
 
 
